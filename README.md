@@ -1,5 +1,9 @@
 # EDPay for WooCommerce
 
+## Version 1.6.1
+
+This patch updates release metadata and documents alignment with EDPay Partner API v1. The payment flow remains payment creation followed by hosted checkout at `/v1/payments/{id}/public-checkout`, with separate stable idempotency keys; request behavior is unchanged.
+
 The official EDPay WooCommerce integration is an **early preview/beta**. It has not been established as production-ready. Install it on a test store, use Sandbox first, and validate the complete payment and webhook flow before considering a live deployment.
 
 The current implementation creates a payment request from the store server, redirects the customer to a payment URL returned by EDPay, and updates the WooCommerce order after validating a webhook. It is a gateway-agnostic integration; payment routing and supported methods depend on EDPay and the merchant account.
