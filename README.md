@@ -1,8 +1,10 @@
 # EDPay for WooCommerce
 
-## Version 1.6.1
+## Version 1.6.2
 
 This patch updates release metadata and documents alignment with EDPay Partner API v1. The payment flow remains payment creation followed by hosted checkout at `/v1/payments/{id}/public-checkout`, with separate stable idempotency keys; request behavior is unchanged.
+
+EDPay Wallet follows the hosted-checkout contract. This integration redirects the buyer to the EDPay-hosted checkout, where the buyer chooses account approval (device approval or email code) or QR when available. The integration does not make custom wallet authorization calls. For a custom server-to-server UI, `POST /v1/payments` returns `data.edpay_wallet.qr` as JSON metadata (`type=edpay-wallet-payment`, `version=1`, `challenge_id`), without an image, URL, link, amount, currency, or secret; generate the QR image locally and confirm payment through status or a verified webhook.
 
 The official EDPay WooCommerce integration is an **early preview/beta**. It has not been established as production-ready. Install it on a test store, use Sandbox first, and validate the complete payment and webhook flow before considering a live deployment.
 
@@ -38,7 +40,7 @@ All requests use the single EDPay API host, `https://api-pay.edutecka.com`; the 
 
 ## Current checkout behavior and limitations
 
-For a WooCommerce order, the plugin creates one parent payment with `POST /v1/payments`, then starts hosted checkout with `POST /v1/payments/{id}/public-checkout`. Both writes use stable order-based idempotency keys. It builds the hosted URL from the returned opaque token at `https://pay.edutecka.com/pay?token=...&pk=...`.
+For a WooCommerce order, the plugin creates one parent payment with `POST /v1/payments`, then starts hosted checkout with `POST /v1/payments/{id}/public-checkout`. Both writes use stable order-based idempotency keys. It builds the hosted URL from the returned opaque token at `https://pay.edutecka.com/pay/{token}?pk=...`.
 
 The plugin stores the payment ID and reference on the WooCommerce order. A webhook is applied only when the reference, `type=payment.succeeded`, `status=succeeded`, amount, and currency match that order; the customer's return to the store is not proof of payment.
 
@@ -77,7 +79,6 @@ The plugin header declares GPL-3.0-or-later.
 - [Python](https://github.com/edutecka/edpay-python-sdk)
 - [PHP](https://github.com/edutecka/edpay-php-sdk)
 - [Java](https://github.com/edutecka/edpay-java-sdk)
-- [.NET](https://github.com/edutecka/edpay-dot-net-sdk)
 
 ## Other official e-commerce plugin repositories
 

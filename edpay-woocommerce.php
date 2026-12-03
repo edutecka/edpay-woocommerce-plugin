@@ -3,7 +3,7 @@
  * Plugin Name: EDPay Multi-Gateway Checkout for WooCommerce
  * Plugin URI: https://edpay.co.mz
  * Description: Accept payments through the methods available from EDPay in your WooCommerce store.
- * Version: 1.6.1
+ * Version: 1.6.2
  * Author: EDPay Engineering
  * Author URI: https://edpay.co.mz
  * Text Domain: edpay-woocommerce
@@ -193,8 +193,8 @@ function init_edpay_gateway_class()
                 wc_add_notice(__('Unable to create an EDPay hosted checkout.', 'edpay-woocommerce'), 'error');
                 return ['result' => 'fail'];
             }
-            $checkout_url = 'https://pay.edutecka.com/pay?' . http_build_query([
-                'token' => $token, 'pk' => $this->publicKey,
+            $checkout_url = 'https://pay.edutecka.com/pay/' . rawurlencode($token) . '?' . http_build_query([
+                'pk' => $this->publicKey,
             ], '', '&', PHP_QUERY_RFC3986);
 
             // Put the order on hold while payment is pending.
